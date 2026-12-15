@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esami - Scheda Rapida</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Esami" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --border-strong: #94a3b8;
+      --brand-dark: #0f172a;
+      --brand-hover: #1e293b;
+      --accent-amber: #f59e0b;
+      --accent-amber-hover: #d97706;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #047857;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --tap-min: 44px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-bottom: 1px solid #334155;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .save-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .section-heading {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      margin: 0 0 12px 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .quick-add-form {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      min-height: var(--tap-min);
+      padding: 10px 12px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn {
+      min-height: var(--tap-min);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .btn-amber:hover {
+      background: var(--accent-amber-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      min-width: var(--tap-min);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .directory-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .directory-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      min-height: 50px;
+      border-bottom: 1px solid var(--border-light);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .directory-row:last-child {
+      border-bottom: none;
+    }
+
+    .directory-jump-btn {
+      flex: 1;
+      min-width: 0;
+      min-height: var(--tap-min);
+      padding: 6px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .directory-jump-btn:hover,
+    .directory-jump-btn:focus-visible {
+      background: var(--bg-subtle);
+      outline: none;
+    }
+
+    .row-index {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-name {
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .chip-penalty {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      white-space: nowrap;
+    }
+
+    .chip-bonus {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      white-space: nowrap;
+    }
+
+    .inline-confirm {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-confirm-yes {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #dc2626;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-confirm-no {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .student-cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .student-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 74px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .student-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .student-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .student-badge {
+      min-width: var(--tap-min);
+      height: var(--tap-min);
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      background: var(--brand-dark);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .student-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .jump-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 150px;
+      justify-content: flex-end;
+    }
+
+    .jump-select-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .jump-select {
+      min-height: var(--tap-min);
+      max-width: 220px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .student-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .eval-section {
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .eval-section--penalty {
+      border-color: var(--danger-border);
+      background: #fffafa;
+    }
+
+    .eval-section--bonus {
+      border-color: var(--success-border);
+      background: #f9fefb;
+    }
+
+    .eval-section-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .eval-section-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .eval-section--penalty .eval-section-title {
+      color: var(--danger-text);
+    }
+
+    .eval-section--bonus .eval-section-title {
+      color: var(--success-text);
+    }
+
+    .counter-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .counter-btn {
+      width: var(--tap-min);
+      height: var(--tap-min);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .counter-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .counter-btn:active {
+      transform: scale(0.96);
+    }
+
+    .counter-input {
+      width: 68px;
+      min-height: var(--tap-min);
+      padding: 6px 8px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .counter-input:focus {
+      outline: none;
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .multiline-box {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 15px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .multiline-box:focus {
+      outline: none;
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .feedback-banner {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-banner.visible {
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-medium);
+    }
+
+    .modal-title {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-text {
+      margin: 0 0 16px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .app-shell {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      .no-print,
+      .topbar,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .student-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title-wrap">
+        <h1 class="topbar-title">Esami • Scheda Rapida</h1>
+        <div class="save-indicator" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="save-status">Salvato in locale</span>
+        </div>
+      </div>
+      <button id="btn-reset-exam" type="button" class="btn btn-amber no-print">
+        Nuovo esame
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="directory-section" class="card no-print" aria-labelledby="directory-heading">
+      <h2 id="directory-heading" class="section-heading">Elenco Discenti</h2>
+      <p class="section-subtitle">
+        Aggiungi un discente e tocca il suo nome per passare subito alla scheda.
+      </p>
+
+      <form id="quick-add-form" class="quick-add-form" autocomplete="off">
+        <input
+          id="quick-name-input"
+          type="text"
+          class="input-field"
+          placeholder="Nome e cognome discente..."
+          aria-label="Nome e cognome discente"
+        />
+        <button id="btn-add-student" type="submit" class="btn btn-primary">
+          + Aggiungi
+        </button>
+      </form>
+
+      <div id="directory-list" class="directory-list" role="region" aria-label="Riepilogo discenti"></div>
+    </section>
+
+    <section id="students-section" aria-label="Schede di valutazione discenti">
+      <div id="students-container" class="student-cards-wrap"></div>
+    </section>
+
+    <section id="export-section" class="card no-print" aria-labelledby="export-heading">
+      <h2 id="export-heading" class="section-heading">Riepilogo ed Esportazione</h2>
+      <p class="section-subtitle">
+        Copia il testo negli appunti, scarica il file .txt oppure stampa.
+      </p>
+
+      <div class="actions-grid">
+        <button id="btn-copy-summary" type="button" class="btn btn-primary">
+          Copia riepilogo
+        </button>
+        <button id="btn-download-txt" type="button" class="btn btn-secondary">
+          Scarica .txt
+        </button>
+        <button id="btn-print-page" type="button" class="btn btn-secondary">
+          Stampa
+        </button>
+        <button id="btn-clear-exam" type="button" class="btn btn-danger-soft">
+          Svuota
+        </button>
+      </div>
+
+      <div id="copy-feedback" class="feedback-banner" role="status" aria-live="polite">
+        Copiato!
+      </div>
+
+      <textarea
+        id="summary-output"
+        class="summary-textarea"
+        readonly
+        aria-label="Anteprima riepilogo testuale"
+      ></textarea>
+    </section>
+  </main>
+
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Conferma operazione</h2>
+      <p id="modal-description" class="modal-text">
+        Vuoi davvero svuotare tutti i dati dell'esame in corso? L'azione non può essere annullata.
+      </p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-secondary">Annulla</button>
+        <button id="modal-confirm" type="button" class="btn btn-danger-soft">Svuota tutto</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'esame_pratico_snello_v1';
+
+      let state = {
+        students: []
+      };
+
+      let pendingDeleteId = null;
+      let copyTimeoutId = null;
+
+      const dom = {
+        quickAddForm: document.getElementById('quick-add-form'),
+        quickNameInput: document.getElementById('quick-name-input'),
+        directorySection: document.getElementById('directory-section'),
+        directoryList: document.getElementById('directory-list'),
+        studentsContainer: document.getElementById('students-container'),
+        summaryOutput: document.getElementById('summary-output'),
+        saveStatus: document.getElementById('save-status'),
+        copyFeedback: document.getElementById('copy-feedback'),
+        btnCopySummary: document.getElementById('btn-copy-summary'),
+        btnDownloadTxt: document.getElementById('btn-download-txt'),
+        btnPrintPage: document.getElementById('btn-print-page'),
+        btnResetExam: document.getElementById('btn-reset-exam'),
+        btnClearExam: document.getElementById('btn-clear-exam'),
+        modal: document.getElementById('confirm-modal'),
+        modalCancel: document.getElementById('modal-cancel'),
+        modalConfirm: document.getElementById('modal-confirm')
+      };
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function generateId() {
+        return 'st_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createStudent(name = '') {
+        return {
+          id: generateId(),
+          name: name,
+          penaltiesCount: 0,
+          errorsText: '',
+          bonusesCount: 0,
+          strengthsText: ''
+        };
+      }
+
+      function normalizeCount(val) {
+        const parsed = parseInt(val, 10);
+        if (Number.isNaN(parsed) || parsed < 0) return 0;
+        return parsed;
+      }
+
+      function sanitizeStudent(raw) {
+        const clean = createStudent(typeof raw?.name === 'string' ? raw.name : '');
+        if (raw && typeof raw.id === 'string' && raw.id.trim() !== '') {
+          clean.id = raw.id;
+        }
+        clean.penaltiesCount = normalizeCount(raw?.penaltiesCount);
+        clean.errorsText = typeof raw?.errorsText === 'string' ? raw.errorsText : '';
+        clean.bonusesCount = normalizeCount(raw?.bonusesCount);
+        clean.strengthsText = typeof raw?.strengthsText === 'string' ? raw.strengthsText : '';
+        return clean;
+      }
+
+      function loadState() {
+        try {
+          const rawJson = window.localStorage.getItem(STORAGE_KEY);
+          if (!rawJson) return;
+          const parsed = JSON.parse(rawJson);
+          if (parsed && Array.isArray(parsed.students)) {
+            state.students = parsed.students.map(sanitizeStudent);
+          }
+        } catch (err) {
+          console.error('Errore caricamento stato:', err);
+          state.students = [];
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          dom.saveStatus.textContent = `Salvato in locale (${hh}:${mm}:${ss})`;
+        } catch (err) {
+          console.error('Errore salvataggio stato:', err);
+          dom.saveStatus.textContent = 'Salvataggio non disponibile';
+        }
+      }
+
+      function buildSummaryText() {
+        if (state.students.length === 0) {
+          return 'Nessun discente inserito.';
+        }
+
+        const lines = ['VALUTAZIONE ESAMI', '=============================='];
+
+        state.students.forEach((st, idx) => {
+          const displayName = st.name.trim() || `Discente ${idx + 1}`;
+          lines.push('');
+          lines.push(`${idx + 1}. ${displayName}`);
+          lines.push(`   Penalità: ${st.penaltiesCount}`);
+          lines.push(`   Errori: ${st.errorsText.trim() || '-'}`);
+          lines.push(`   Punti a favore: ${st.bonusesCount}`);
+          lines.push(`   Pregi: ${st.strengthsText.trim() || '-'}`);
+        });
+
+        return lines.join('\n');
+      }
+
+      function syncDirectoryCountersAndSummary() {
+        dom.summaryOutput.value = buildSummaryText();
+
+        state.students.forEach((st) => {
+          const penEl = dom.directoryList.querySelector(`[data-dir-pen="${st.id}"]`);
+          const bonEl = dom.directoryList.querySelector(`[data-dir-bon="${st.id}"]`);
+          if (penEl) penEl.textContent = st.penaltiesCount;
+          if (bonEl) bonEl.textContent = st.bonusesCount;
+        });
+      }
+
+      function renderDirectory() {
+        if (state.students.length === 0) {
+          dom.directoryList.innerHTML = `
+            <div class="empty-msg">
+              Nessun discente aggiunto. Inserisci un nome qui sopra per iniziare.
+            </div>
+          `;
+          return;
+        }
+
+        dom.directoryList.innerHTML = state.students
+          .map((student, idx) => {
+            const displayName = student.name.trim() || `Discente ${idx + 1}`;
+            const isConfirming = pendingDeleteId === student.id;
+
+            const actionHtml = isConfirming
+              ? `
+                <div class="inline-confirm">
+                  <button
+                    type="button"
+                    class="btn-confirm-yes"
+                    data-action="confirm-delete"
+                    data-student-id="${escapeHtml(student.id)}"
+                  >
+                    Elimina
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-confirm-no"
+                    data-action="cancel-delete"
+                  >
+                    No
+                  </button>
+                </div>
+              `
+              : `
+                <button
+                  type="button"
+                  class="btn btn-danger-soft"
+                  data-action="request-delete"
+                  data-student-id="${escapeHtml(student.id)}"
+                  aria-label="Elimina ${escapeHtml(displayName)}"
+                  title="Elimina discente"
+                >
+                  ✕
+                </button>
+              `;
+
+            return `
+              <div class="directory-row">
+                <button
+                  type="button"
+                  class="directory-jump-btn"
+                  data-action="jump-student"
+                  data-student-id="${escapeHtml(student.id)}"
+                  title="Vai alla scheda di ${escapeHtml(displayName)}"
+                >
+                  <span class="row-index">${idx + 1}</span>
+                  <span class="row-name" data-dir-name="${escapeHtml(student.id)}">${escapeHtml(displayName)}</span>
+                </button>
+
+                <div class="row-meta">
+                  <span class="chip-penalty">Pen: <span data-dir-pen="${escapeHtml(student.id)}">${student.penaltiesCount}</span></span>
+                  <span class="chip-bonus">+Pt: <span data-dir-bon="${escapeHtml(student.id)}">${student.bonusesCount}</span></span>
+                </div>
+
+                ${actionHtml}
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderStudents() {
+        if (state.students.length === 0) {
+          dom.studentsContainer.innerHTML = '';
+          return;
+        }
+
+        const optionsList = state.students.map((st, i) => ({
+          id: st.id,
+          label: `${i + 1}. ${st.name.trim() || `Discente ${i + 1}`}`
+        }));
+
+        dom.studentsContainer.innerHTML = state.students
+          .map((student, idx) => {
+            const jumpOptionsHtml = optionsList
+              .map(
+                (opt) =>
+                  `<option value="${escapeHtml(opt.id)}" ${opt.id === student.id ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
+              )
+              .join('');
+
+            const nameId = `name-${student.id}`;
+            const jumpId = `jump-${student.id}`;
+            const penCountId = `pen-count-${student.id}`;
+            const errorsId = `errors-txt-${student.id}`;
+            const bonCountId = `bon-count-${student.id}`;
+            const strengthsId = `strengths-txt-${student.id}`;
+
+            return `
+              <article id="card-${escapeHtml(student.id)}" class="student-card">
+                <div class="student-header">
+                  <div class="student-name-row">
+                    <span class="student-badge">#${idx + 1}</span>
+                    <div style="flex: 1; min-width: 0;">
+                      <label for="${nameId}" class="field-label">Nome / Cognome</label>
+                      <input
+                        id="${nameId}"
+                        type="text"
+                        class="input-field"
+                        data-student-id="${escapeHtml(student.id)}"
+                        data-field="name"
+                        value="${escapeHtml(student.name)}"
+                        placeholder="Nome e cognome discente..."
+                      />
+                    </div>
+                  </div>
+
+                  <div class="student-nav-bar no-print">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-action="back-to-top"
+                    >
+                      ↑ Torna all'elenco
+                    </button>
+
+                    <div class="jump-select-wrap">
+                      <label for="${jumpId}" class="jump-select-label">Vai a:</label>
+                      <select
+                        id="${jumpId}"
+                        class="jump-select"
+                        data-action="jump-select"
+                        aria-label="Passa a un altro discente"
+                      >
+                        ${jumpOptionsHtml}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="student-body">
+                  <div class="eval-section eval-section--penalty">
+                    <div class="eval-section-top">
+                      <h3 class="eval-section-title">Penalità</h3>
+                      <div class="counter-control">
+                        <button
+                          type="button"
+                          class="counter-btn"
+                          data-action="step-counter"
+                          data-counter-field="penaltiesCount"
+                          data-step="-1"
+                          data-student-id="${escapeHtml(student.id)}"
+                          aria-label="Riduci penalità"
+                        >−</button>
+                        <input
+                          id="${penCountId}"
+                          type="number"
+                          inputmode="numeric"
+                          min="0"
+                          step="1"
+                          class="counter-input"
+                          data-student-id="${escapeHtml(student.id)}"
+                          data-field="penaltiesCount"
+                          value="${student.penaltiesCount}"
+                          aria-label="Contatore penalità"
+                        />
+                        <button
+                          type="button"
+                          class="counter-btn"
+                          data-action="step-counter"
+                          data-counter-field="penaltiesCount"
+                          data-step="1"
+                          data-student-id="${escapeHtml(student.id)}"
+                          aria-label="Aumenta penalità"
+                        >+</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="${errorsId}" class="field-label">Errori riscontrati</label>
+                      <textarea
+                        id="${errorsId}"
+                        class="multiline-box"
+                        data-student-id="${escapeHtml(student.id)}"
+                        data-field="errorsText"
+                        placeholder="Scrivi qui gli errori..."
+                      >${escapeHtml(student.errorsText)}</textarea>
+                    </div>
+                  </div>
+
+                  <div class="eval-section eval-section--bonus">
+                    <div class="eval-section-top">
+                      <h3 class="eval-section-title">Punti a favore</h3>
+                      <div class="counter-control">
+                        <button
+                          type="button"
+                          class="counter-btn"
+                          data-action="step-counter"
+                          data-counter-field="bonusesCount"
+                          data-step="-1"
+                          data-student-id="${escapeHtml(student.id)}"
+                          aria-label="Riduci punti a favore"
+                        >−</button>
+                        <input
+                          id="${bonCountId}"
+                          type="number"
+                          inputmode="numeric"
+                          min="0"
+                          step="1"
+                          class="counter-input"
+                          data-student-id="${escapeHtml(student.id)}"
+                          data-field="bonusesCount"
+                          value="${student.bonusesCount}"
+                          aria-label="Contatore punti a favore"
+                        />
+                        <button
+                          type="button"
+                          class="counter-btn"
+                          data-action="step-counter"
+                          data-counter-field="bonusesCount"
+                          data-step="1"
+                          data-student-id="${escapeHtml(student.id)}"
+                          aria-label="Aumenta punti a favore"
+                        >+</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="${strengthsId}" class="field-label">Pregi / Punti di forza</label>
+                      <textarea
+                        id="${strengthsId}"
+                        class="multiline-box"
+                        data-student-id="${escapeHtml(student.id)}"
+                        data-field="strengthsText"
+                        placeholder="Scrivi qui i pregi..."
+                      >${escapeHtml(student.strengthsText)}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderDirectory();
+        renderStudents();
+        syncDirectoryCountersAndSummary();
+      }
+
+      function scrollToStudent(studentId) {
+        const target = document.getElementById(`card-${studentId}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function scrollToDirectory() {
+        dom.directorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function addStudent(name) {
+        const cleanName = String(name || '').trim();
+        state.students.push(createStudent(cleanName));
+        pendingDeleteId = null;
+        saveState();
+        renderAll();
+      }
+
+      function deleteStudent(studentId) {
+        state.students = state.students.filter((st) => st.id !== studentId);
+        if (pendingDeleteId === studentId) {
+          pendingDeleteId = null;
+        }
+        saveState();
+        renderAll();
+      }
+
+      function stepCounter(studentId, fieldName, delta) {
+        const student = state.students.find((st) => st.id === studentId);
+        if (!student || (fieldName !== 'penaltiesCount' && fieldName !== 'bonusesCount')) return;
+
+        const nextVal = Math.max(0, normalizeCount(student[fieldName]) + delta);
+        student[fieldName] = nextVal;
+
+        const inputId = fieldName === 'penaltiesCount'
+          ? `pen-count-${studentId}`
+          : `bon-count-${studentId}`;
+        const inputEl = document.getElementById(inputId);
+        if (inputEl) {
+          inputEl.value = String(nextVal);
+        }
+
+        saveState();
+        syncDirectoryCountersAndSummary();
+      }
+
+      function refreshJumpSelectLabels() {
+        const selects = dom.studentsContainer.querySelectorAll('select[data-action="jump-select"]');
+        selects.forEach((sel) => {
+          Array.from(sel.options).forEach((opt, i) => {
+            const st = state.students[i];
+            if (st) {
+              opt.textContent = `${i + 1}. ${st.name.trim() || `Discente ${i + 1}`}`;
+            }
+          });
+        });
+      }
+
+      function copySummaryToClipboard() {
+        const text = buildSummaryText();
+        dom.summaryOutput.value = text;
+
+        const showCopied = () => {
+          dom.copyFeedback.classList.add('visible');
+          if (copyTimeoutId) window.clearTimeout(copyTimeoutId);
+          copyTimeoutId = window.setTimeout(() => {
+            dom.copyFeedback.classList.remove('visible');
+          }, 2200);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+        } else {
+          fallbackCopy(text, showCopied);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.top = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          if (ok) onSuccess();
+        } catch (err) {
+          console.error('Copia non riuscita:', err);
+        }
+      }
+
+      function downloadSummaryTxt() {
+        const text = buildSummaryText();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const today = new Date().toISOString().slice(0, 10);
+
+        link.href = url;
+        link.download = `valutazione-esami-${today}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      function openResetModal() {
+        dom.modal.classList.add('open');
+      }
+
+      function closeResetModal() {
+        dom.modal.classList.remove('open');
+      }
+
+      function resetExamData() {
+        state.students = [];
+        pendingDeleteId = null;
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          console.error('Errore pulizia localStorage:', err);
+        }
+        closeResetModal();
+        renderAll();
+        dom.saveStatus.textContent = 'Esame azzerato';
+      }
+
+      function bindEvents() {
+        dom.quickAddForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          addStudent(dom.quickNameInput.value);
+          dom.quickNameInput.value = '';
+          dom.quickNameInput.focus();
+        });
+
+        dom.directoryList.addEventListener('click', (e) => {
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl) return;
+
+          const action = actionEl.getAttribute('data-action');
+          const studentId = actionEl.getAttribute('data-student-id');
+
+          if (action === 'jump-student' && studentId) {
+            scrollToStudent(studentId);
+          } else if (action === 'request-delete' && studentId) {
+            pendingDeleteId = studentId;
+            renderDirectory();
+          } else if (action === 'cancel-delete') {
+            pendingDeleteId = null;
+            renderDirectory();
+          } else if (action === 'confirm-delete' && studentId) {
+            deleteStudent(studentId);
+          }
+        });
+
+        dom.studentsContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+
+          const action = btn.getAttribute('data-action');
+          if (action === 'back-to-top') {
+            scrollToDirectory();
+          } else if (action === 'step-counter') {
+            const studentId = btn.getAttribute('data-student-id');
+            const counterField = btn.getAttribute('data-counter-field');
+            const step = parseInt(btn.getAttribute('data-step'), 10);
+            if (studentId && counterField && !Number.isNaN(step)) {
+              stepCounter(studentId, counterField, step);
+            }
+          }
+        });
+
+        dom.studentsContainer.addEventListener('input', (e) => {
+          const target = e.target;
+          const studentId = target.getAttribute('data-student-id');
+          const field = target.getAttribute('data-field');
+          if (!studentId || !field) return;
+
+          const student = state.students.find((st) => st.id === studentId);
+          if (!student) return;
+
+          if (field === 'name') {
+            student.name = target.value;
+            const dirNameEl = dom.directoryList.querySelector(`[data-dir-name="${studentId}"]`);
+            const idx = state.students.findIndex((st) => st.id === studentId);
+            if (dirNameEl) {
+              dirNameEl.textContent = student.name.trim() || `Discente ${idx + 1}`;
+            }
+            refreshJumpSelectLabels();
+          } else if (field === 'penaltiesCount' || field === 'bonusesCount') {
+            student[field] = normalizeCount(target.value);
+          } else if (field === 'errorsText' || field === 'strengthsText') {
+            student[field] = target.value;
+          }
+
+          saveState();
+          syncDirectoryCountersAndSummary();
+        });
+
+        dom.studentsContainer.addEventListener('change', (e) => {
+          const target = e.target;
+          if (target.matches('select[data-action="jump-select"]') && target.value) {
+            scrollToStudent(target.value);
+          } else if (target.matches('.counter-input')) {
+            const studentId = target.getAttribute('data-student-id');
+            const field = target.getAttribute('data-field');
+            const student = state.students.find((st) => st.id === studentId);
+            if (student && (field === 'penaltiesCount' || field === 'bonusesCount')) {
+              student[field] = normalizeCount(target.value);
+              target.value = String(student[field]);
+              saveState();
+              syncDirectoryCountersAndSummary();
+            }
+          }
+        });
+
+        dom.btnCopySummary.addEventListener('click', copySummaryToClipboard);
+        dom.btnDownloadTxt.addEventListener('click', downloadSummaryTxt);
+        dom.btnPrintPage.addEventListener('click', () => window.print());
+
+        dom.btnResetExam.addEventListener('click', openResetModal);
+        dom.btnClearExam.addEventListener('click', openResetModal);
+        dom.modalCancel.addEventListener('click', closeResetModal);
+        dom.modalConfirm.addEventListener('click', resetExamData);
+
+        dom.modal.addEventListener('click', (e) => {
+          if (e.target === dom.modal) closeResetModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && dom.modal.classList.contains('open')) {
+            closeResetModal();
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('Registrazione Service Worker non riuscita:', err);
+          });
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
